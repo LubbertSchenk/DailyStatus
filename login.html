@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e100f">
+    <meta name="robots" content="noindex, nofollow">
+    <title>DailyStatus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e100f;
+        --surface: #151816;
+        --surface-elevated: #1c201d;
+        --ink: #f2ede2;
+        --ink-soft: #b8b3a8;
+        --muted: #767b74;
+        --line: rgba(242, 237, 226, 0.09);
+        --line-strong: rgba(242, 237, 226, 0.18);
+        --accent: #e09f5a;
+        --danger: #e27d75;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100svh;
+        min-width: 320px;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 0%, rgba(224, 159, 90, 0.08), transparent 42%),
+          radial-gradient(circle at 88% 18%, rgba(132, 184, 172, 0.06), transparent 45%),
+          var(--bg);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .login-card {
+        width: min(100%, 400px);
+        padding: 32px 28px 26px;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 24px;
+        color: var(--ink);
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .wordmark-light {
+        color: var(--muted);
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .wordmark-mark {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: end;
+        gap: 2.5px;
+        padding: 5px;
+        background: var(--surface-elevated);
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+      }
+
+      .wordmark-mark span {
+        display: block;
+        border-radius: 1.5px;
+      }
+
+      .wordmark-mark span:nth-child(1) {
+        height: 6px;
+        background: #b9433f;
+      }
+
+      .wordmark-mark span:nth-child(2) {
+        height: 10px;
+        background: #e09f5a;
+      }
+
+      .wordmark-mark span:nth-child(3) {
+        height: 13px;
+        background: #84b8ac;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 22px;
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      input[type="password"] {
+        width: 100%;
+        padding: 11px 13px;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input[type="password"]:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(224, 159, 90, 0.18);
+      }
+
+      .error-message {
+        min-height: 18px;
+        margin: 10px 0 0;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      .submit-button {
+        width: 100%;
+        margin-top: 16px;
+        padding: 11px 16px;
+        color: #111312;
+        background: var(--accent);
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+
+      .submit-button:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .footer-note {
+        margin: 20px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-card">
+      <div class="wordmark" aria-label="DailyStatus">
+        <span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>daily<span class="wordmark-light">status</span></span>
+      </div>
+
+      <p class="eyebrow">PRIVATE ARCHIVE</p>
+      <h1>Enter password</h1>
+      <p class="subtitle">This journal is private. Unlock it to view or add entries.</p>
+
+      <form method="post" action="/login">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="••••••••••••"
+          required
+          autofocus
+        >
+        <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+        <button class="submit-button" type="submit">Unlock journal →</button>
+      </form>
+
+      <p class="footer-note">All your days belong to you.<br>Currently running version 1.0.0<br>© 2027 Lubbert Schenk</p>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const error = params.get("error");
+      const message = document.querySelector("#error-message");
+      if (error === "invalid") {
+        message.textContent = "Incorrect password. Please try again.";
+      } else if (error === "rate_limit") {
+        message.textContent = "Too many failed attempts. Please wait 15 minutes and try again.";
+      }
+    </script>
+  </body>
+</html>
