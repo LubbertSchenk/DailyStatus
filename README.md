@@ -155,10 +155,14 @@ Backing up `data.json` protects both journal text and embedded photo data. For a
 - API and page access requires authentication.
 - Journal data is not encrypted in `data.json`; protect the host and backups appropriately.
 
+## AI Usage
+
+There is AI used in this project. Please note that the code is reviewed by humans and tested by humans for bugs and security reasons.
+
+## Version Number
+
+This version is **V1.0.0**
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
-## Version Numer
-
-This version is **V1.0.0**
